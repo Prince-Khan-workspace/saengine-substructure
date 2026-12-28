@@ -16,9 +16,9 @@ from test_substructure_piles import CLAY_ON_SAND, profile
 from test_substructure_shallow import REINFORCEMENT, frame, write_substructure  # noqa: F401
 
 from saengine.fem import ssi
+from saengine.ground.piles import pile_rules
 from saengine.library.objects import BarGroup, LinearReinforcement, Transverse, TransverseZone
 from saengine.library.substructure import PileLoadTest, PileType
-from saengine.soil.piles import pile_rules
 from saengine.substructure import (
     downdrag,
     load_tests,

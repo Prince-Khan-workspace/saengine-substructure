@@ -9,11 +9,11 @@ from typing import Any
 
 from saengine.design.rc_detailing import concrete_modulus
 from saengine.features import FeatureContext, FeatureInputError
+from saengine.ground.profile import Profile
 from saengine.library.materials import Category, MaterialLibrary
 from saengine.library.soil import Borehole, Layer, SoilReport, SptRecord
 from saengine.library.substructure import Substructure
 from saengine.library.substructure import parse as parse_substructure
-from saengine.soil.profile import Profile
 from saengine.substructure.context import Context, load_context
 from saengine.substructure.earth_pressure import Layer as EpLayer
 from saengine.substructure.earth_pressure import Soil as EpSoil

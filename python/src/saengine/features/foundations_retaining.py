@@ -9,6 +9,7 @@ from typing import Any
 
 import numpy as np
 
+from saengine.codes.report_clauses import in_force
 from saengine.design.bars import diameters, mesh_for, slab_flexure_need
 from saengine.design.slab import one_way_shear
 from saengine.features import (
@@ -23,8 +24,7 @@ from saengine.features import (
     text,
 )
 from saengine.features.foundations_common import build_profile, build_soil_column, export_file
-from saengine.report.clauses import in_force
-from saengine.soil import bearing as soil_bearing
+from saengine.ground import bearing as soil_bearing
 from saengine.substructure import (
     earth_pressure,
     embedded_wall,

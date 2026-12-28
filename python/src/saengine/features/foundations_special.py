@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from saengine.codes.report_clauses import in_force
 from saengine.design import anchors
 from saengine.design.bars import diameters, mesh_for, slab_flexure_need
 from saengine.features import (
@@ -18,9 +19,8 @@ from saengine.features import (
     text,
 )
 from saengine.features.foundations_common import build_profile
+from saengine.ground import bearing as soil_bearing
 from saengine.library.objects import AnchorConcrete
-from saengine.report.clauses import in_force
-from saengine.soil import bearing as soil_bearing
 from saengine.substructure import ground_slab, machine, shallow
 
 

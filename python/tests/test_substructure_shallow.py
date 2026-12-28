@@ -19,6 +19,11 @@ import pytest
 from pydantic import ValidationError
 from test_fem_derive import OBJECTS, PLAN, SETTINGS
 
+from saengine.design.footing_strength import (
+    one_way_shear_capacity,
+    punching_stress,
+    soil_pressure,
+)
 from saengine.fem.derive import derive_fem
 from saengine.library import FloorPlan, ObjectLibrary, default_material_library
 from saengine.library.bim import BuildingModel, FootingElement, generate
@@ -33,7 +38,8 @@ from saengine.library.substructure import (
     is_placeholder,
     parse,
 )
-from saengine.substructure import migrate, propose, substructure_report
+from saengine.project.foundation_migration import migrate
+from saengine.substructure import propose, substructure_report
 from saengine.substructure.context import Context, Skip, load_context
 from saengine.substructure.loads import Base, BaseLoads, service_combinations
 from saengine.substructure.report import report
@@ -44,9 +50,6 @@ from saengine.substructure.shallow import (
     design_footing,
     design_shallow,
     design_tie_beam,
-    one_way_shear_capacity,
-    punching_stress,
-    soil_pressure,
 )
 
 KN = 1e3
@@ -1352,7 +1355,7 @@ def test_sizing_assistant_proposes_a_raft_when_footings_would_cover_the_plan() -
     # One-way shear of a metre strip governs here: qu = 4 x 2500 kN / (6 m x 6 m) = 278 kPa
     # over L/2 - c/2 - d; at d = 1070 mm (h 1200 with 20@125, rho 0.00235, lambda_s 0.62)
     # Vu = 278 x 0.73 = 203 kN/m <= phi Vc (ACI 318-19 Table 22.5.5.1(c)).
-    from saengine.substructure.shallow import one_way_shear_capacity
+    from saengine.design.footing_strength import one_way_shear_capacity
 
     assert raft["thickness"] == 1200 and raft["reinforcement"]["bottomX"] == {
         "dia": 20,

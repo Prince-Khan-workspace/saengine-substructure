@@ -10,9 +10,9 @@ import math
 import pytest
 
 from saengine.codes.tables import builtin_table
+from saengine.ground.profile import Profile
+from saengine.ground.settlement import permissible, settlement
 from saengine.library.soil import SoilReport
-from saengine.soil.profile import Profile
-from saengine.soil.settlement import permissible, settlement
 from saengine.substructure import shallow_rules as R
 
 PACK = builtin_table("foundations")

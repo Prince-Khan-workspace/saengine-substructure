@@ -7,6 +7,7 @@ from typing import Any
 
 import numpy as np
 
+from saengine.codes.report_clauses import in_force
 from saengine.features import (
     FeatureContext,
     FeatureInputError,
@@ -19,7 +20,6 @@ from saengine.features import (
     text,
 )
 from saengine.features.foundations_common import build_profile, export_file, parse_pairs
-from saengine.report.clauses import in_force
 from saengine.substructure import (
     downdrag,
     load_tests,

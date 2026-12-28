@@ -7,6 +7,7 @@ from typing import Any
 
 import numpy as np
 
+from saengine.codes.report_clauses import in_force
 from saengine.design.punching import footing_punching
 from saengine.design.stm import min_angle, node_capacity, strut_capacity, tie_capacity
 from saengine.design.stm import phi as stm_phi
@@ -23,7 +24,6 @@ from saengine.features import (
 )
 from saengine.features.foundations_common import build_profile, parse_floats, parse_pairs
 from saengine.library.substructure import MIN_SPACING, MIN_SPACING_DIAMETERS, pile_layout_warnings
-from saengine.report.clauses import in_force
 from saengine.substructure import (
     pile_detailing,
     pile_lateral,

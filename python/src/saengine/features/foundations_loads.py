@@ -9,6 +9,7 @@ from typing import Any
 
 import numpy as np
 
+from saengine.codes.report_clauses import in_force
 from saengine.features import (
     FeatureContext,
     FeatureInputError,
@@ -25,9 +26,8 @@ from saengine.features.foundations_common import (
     load_substructure_context,
     require_loads,
 )
-from saengine.report.clauses import in_force
-from saengine.soil import bearing as soil_bearing
-from saengine.soil import settlement as soil_settlement
+from saengine.ground import bearing as soil_bearing
+from saengine.ground import settlement as soil_settlement
 from saengine.substructure import earth_pressure, loads, piles, shallow
 from saengine.substructure import report as sub_report
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from saengine.codes.report_clauses import in_force
 from saengine.design import rc
 from saengine.design.bars import (
     beam_flexure_need,
@@ -27,9 +28,8 @@ from saengine.features import (
     text,
 )
 from saengine.features.foundations_common import build_profile
-from saengine.report.clauses import in_force
-from saengine.soil import bearing as soil_bearing
-from saengine.soil import settlement as soil_settlement
+from saengine.ground import bearing as soil_bearing
+from saengine.ground import settlement as soil_settlement
 from saengine.substructure import excavation, loads, raft, shallow, sizing
 
 _SOIL_TYPE_OPTS = (("sand", "Sand (granular)"), ("clay", "Clay (cohesive)"), ("silt", "Silt"))
