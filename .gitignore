@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+out/
+dist/
+
+# Secrets and local files
+.env
+*.pem
+*.pfx
+Thumbs.db
+.DS_Store
