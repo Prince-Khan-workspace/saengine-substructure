@@ -10,6 +10,7 @@ from typing import Any
 
 import ezdxf
 
+from saengine.codes.report_clauses import in_force
 from saengine.features import (
     FeatureContext,
     FeatureInputError,
@@ -27,10 +28,9 @@ from saengine.features.foundations_common import (
     load_substructure_model,
     require_root,
 )
-from saengine.report.clauses import in_force
-from saengine.soil import bearing as soil_bearing
-from saengine.soil import settlement as soil_settlement
-from saengine.soil.profile import Profile
+from saengine.ground import bearing as soil_bearing
+from saengine.ground import settlement as soil_settlement
+from saengine.ground.profile import Profile
 from saengine.substructure import excavation, piles, retaining_walls
 from saengine.substructure import report as sub_report
 

@@ -9,7 +9,8 @@ from typing import Any
 
 import ezdxf
 
-from saengine.design import stm
+from saengine.codes.report_clauses import in_force
+from saengine.design import bbs, detailing, stm
 from saengine.design.bars import (
     beam_flexure_need,
     beam_shear_need,
@@ -20,7 +21,7 @@ from saengine.design.bars import (
     slab_flexure_need,
 )
 from saengine.design.rc_detailing import crack_spacing_limit, service_stress
-from saengine.drawings import bbs, cages, detailing
+from saengine.drawings import cages
 from saengine.features import (
     FeatureContext,
     FeatureInputError,
@@ -32,7 +33,6 @@ from saengine.features import (
     table,
 )
 from saengine.features.foundations_common import export_bytes, export_file, load_substructure_model
-from saengine.report.clauses import in_force
 from saengine.substructure import excavation, pile_detailing, retaining_walls, shallow
 
 

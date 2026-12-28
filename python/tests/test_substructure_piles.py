@@ -11,9 +11,9 @@ import math
 import numpy as np
 import pytest
 
+from saengine.ground.profile import GAMMA_W, Profile
 from saengine.library.objects import BarMesh, LinearReinforcement
 from saengine.library.soil import SoilReport
-from saengine.soil.profile import GAMMA_W, Profile
 from saengine.substructure import pilecap, piles
 from saengine.substructure.shallow import ColumnBase
 
