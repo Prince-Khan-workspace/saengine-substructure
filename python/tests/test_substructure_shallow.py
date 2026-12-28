@@ -38,7 +38,7 @@ from saengine.library.substructure import (
     is_placeholder,
     parse,
 )
-from saengine.project import foundation_migration as migrate
+from saengine.project.foundation_migration import migrate
 from saengine.substructure import propose, substructure_report
 from saengine.substructure.context import Context, Skip, load_context
 from saengine.substructure.loads import Base, BaseLoads, service_combinations
