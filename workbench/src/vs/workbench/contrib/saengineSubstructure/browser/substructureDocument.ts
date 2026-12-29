@@ -7,7 +7,7 @@ import { localize } from '../../../../nls.js';
 import { IGridLine } from '../../../services/saengineProject/common/gridLabels.js';
 import { GridGeometry, gridShapes, IGridShape } from '../../../services/saengineProject/common/gridGeometry.js';
 import { centroid, polygonArea } from '../../../../platform/saengine/common/geometry.js';
-import { formatNumber } from '../../saengineSoil/browser/soilDocument.js';
+import { formatNumber } from '../../saengineProject/browser/fieldSpec.js';
 import { defaultCodeName } from '../../../services/saengineProject/common/activeCodePack.js';
 
 /*

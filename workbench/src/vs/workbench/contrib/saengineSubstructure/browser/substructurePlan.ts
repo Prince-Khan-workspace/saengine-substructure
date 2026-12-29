@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { localize } from '../../../../nls.js';
-import { formatNumber } from '../../saengineSoil/browser/soilDocument.js';
-import { svg } from '../../saengineSoil/browser/soilLog.js';
+import { formatNumber } from '../../saengineProject/browser/fieldSpec.js';
+import { svg } from '../../saengineProject/browser/svg.js';
 import { drawGridShapes, gridShapeExtent } from '../../saengineMep/browser/planSvg.js';
 import { carriedColumns, foundationCenter, foundationOutlines, formatUtilisation, gridIntersections, gridPoint, IFoundation, IRaftResult, ISiteContext, ISubstructure, pileCaps, Point, toGlobal, toLocal } from './substructureDocument.js';
 

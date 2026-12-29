@@ -1,0 +1,89 @@
+{
+	"id": "substructure",
+	"name": "SAEngine Substructure",
+	"version": "0.1.0",
+	"product": {
+		"nameShort": "SAEngine Substructure",
+		"nameLong": "SAEngine Substructure",
+		"applicationName": "saengine-substructure",
+		"dataFolderName": ".saengine-substructure",
+		"sharedDataFolderName": ".saengine-substructure-shared",
+		"serverApplicationName": "saengine-substructure-server",
+		"serverDataFolderName": ".saengine-substructure-server",
+		"tunnelApplicationName": "saengine-substructure-tunnel",
+		"urlProtocol": "saengine-substructure",
+		"win32MutexName": "saengine-substructure",
+		"win32DirName": "SAEngine Substructure",
+		"win32NameVersion": "SAEngine Substructure",
+		"win32RegValueName": "SAEngineSubstructure",
+		"win32AppUserModelId": "SAEngine.Substructure",
+		"win32ShellNameShort": "SAEngine Substructure",
+		"win32TunnelServiceMutex": "saengine-substructure-tunnelservice",
+		"win32TunnelMutex": "saengine-substructure-tunnel",
+		"win32x64AppId": "{{EFA8C847-CB36-4E15-8862-EBBA78C79DFD}",
+		"win32arm64AppId": "{{E604B8E8-1A8C-49F0-AFEC-D205212AD32A}",
+		"win32x64UserAppId": "{{28AAF419-BF20-4023-9123-4C513C92006E}",
+		"win32arm64UserAppId": "{{4500B71C-0087-47E9-BAFB-3B858384DB23}",
+		"darwinBundleIdentifier": "org.saengine.substructure",
+		"linuxDesktopName": "org.saengine.SAEngineSubstructure",
+		"linuxIconName": "saengine-substructure",
+		"licenseUrl": "https://github.com/Prince-Khan-workspace/saengine-substructure/blob/main/LICENSE",
+		"serverLicenseUrl": "https://github.com/Prince-Khan-workspace/saengine-substructure/blob/main/LICENSE",
+		"reportIssueUrl": "https://github.com/Prince-Khan-workspace/saengine-substructure/issues/new",
+		"saengineProgram": {
+			"id": "substructure",
+			"name": "SAEngine Substructure",
+			"parts": ["substructure"],
+			"homePart": "substructure"
+		},
+		"saengineUpdate": {
+			"releasesUrl": "https://api.github.com/repos/Prince-Khan-workspace/saengine-substructure/releases?per_page=20",
+			"setupName": "SAEngine-Substructure"
+		},
+		"saengineSetup": {
+			"homeUrl": "https://github.com/Prince-Khan-workspace/saengine-substructure",
+			"fileTypes": false
+		}
+	},
+	"python": {
+		"project": "pyproject.toml",
+		"modules": [
+			"saengine.rpc.server",
+			"saengine.rpc.shared",
+			"saengine.rpc.programs.substructure",
+			"saengine.store.service",
+			"saengine.substructure.run",
+			"saengine.substructure.report",
+			"saengine.substructure.footing",
+			"opensees_studio.core",
+			"opensees_studio.run",
+			"pydantic",
+			"pygls",
+			"numpy",
+			"scipy.spatial",
+			"shapely",
+			"pyproj",
+			"openseespy.opensees",
+			"h5py",
+			"gmsh",
+			"sectionproperties",
+			"concreteproperties",
+			"ezdxf",
+			"dulwich"
+		]
+	},
+	"viewers": [],
+	"extensions": [
+		"configuration-editing",
+		"json",
+		"json-language-features",
+		"markdown-basics",
+		"markdown-language-features",
+		"media-preview",
+		"saengine-language-pack-bn",
+		"search-result",
+		"theme-defaults",
+		"theme-saengine",
+		"theme-seti"
+	]
+}

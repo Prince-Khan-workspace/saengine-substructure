@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# SAEngine Substructure's Python: the shared core and its own modules, with the packages they need. It
+# takes the place of python/pyproject.toml, which lists every program's (scripts/split/assemble.py).
+[project]
+name = "saengine"
+dynamic = ["version"]  # saengine.__version__: the core's version. the program's own is in program.json.
+description = "SAEngine Substructure's Python backend: the project store and the foundation design over JSON-RPC."
+license = "AGPL-3.0-only"
+requires-python = "==3.12.*"
+dependencies = [
+    # Headless core and services (no Qt) with OpenSees and HDF5.
+    "opensees-studio[run]",
+    "pydantic>=2.5",
+    "pygls>=2.1,<3",
+    "numpy>=1.26",
+    "scipy>=1.11",  # surfaces, spectral matching (BSD-3-Clause)
+    "shapely>=2,<3",  # areas and outlines (BSD-3-Clause)
+    "gmsh>=4.13,<5",  # meshing walls and slabs for the analysis model (GPL-2.0-or-later)
+    "sectionproperties>=3.10,<4",  # section constants of object profiles
+    "concreteproperties>=0.8,<0.9",  # RC section capacities for the design checks (MIT)
+    "ezdxf>=1.3,<2",  # DXF drawings (MIT)
+    "dulwich>=1.2.17,<1.3",  # the project's version history in git (Apache-2.0; dual-licensed, used under Apache-2.0)
+    "pyproj>=3.8,<3.9",  # site coordinates (MIT; PROJ inside)
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+saengine-rpc = "saengine.rpc.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = { attr = "saengine.__version__" }
+
+[tool.setuptools.package-data]
+"saengine.codes" = [
+    "packs/*/pack.json",
+    "packs/*/data/*.json",
+    "packs/*/*.md",
+    "packs/*/*.png",
+    "packs/*/templates/*.json",
+    "packs/*/spec.json",
+    "schemas/*.json",
+    "generic/pack.json",
+    "generic/data/*.json",
+]
+"saengine.boq" = ["data/*.json"]
+"saengine.special" = ["data/*.json"]
+"saengine.environment" = ["data/*.json"]
+# Copied in by scripts/installer/bundle-python.ps1 from third_party/freecad-profiles.
+"saengine.importers" = ["data/freecad-profiles.csv", "data/freecad-profiles.LICENSE.txt"]
+"saengine.library" = ["data/*.json", "keynotes.json"]  # input guardrails and drawing keynotes
+"saengine.i18n" = ["*.json"]
+"saengine.features" = ["index.json"]  # feature id -> module: a run imports only its module
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: end-to-end runs of several minutes (Run All on the sample)"]
+# Tests in the core's files that also need another program's modules or tests. They run in the
+# single app; each goes from this list when it moves to a file of the program it needs.
+addopts = [
+    "--deselect=tests/test_cold_formed_purlins.py::test_purlins_girts_ribbon_feature",  # design
+    "--deselect=tests/test_feature_bindings.py::test_a_feature_that_may_write_files_is_known_from_its_code",  # design
+    "--deselect=tests/test_project_archive.py::test_footings_of_a_placeholder_substructure_are_migrated_on_import",  # design
+    "--deselect=tests/test_store.py::test_formats_are_those_of_the_models",  # every part's models
+    "--deselect=tests/test_units.py::test_bbs_csv_si_unchanged_and_us",  # drawings
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
