@@ -2,9 +2,7 @@
 
 The engineer places and designs foundations on a plan of the columns, grid and boreholes: footings, rafts, piles, pile caps and tie beams. Loads come from the support reactions of the analysis, and soil capacity from the soil report or the project settings. The program also checks retaining walls, excavations, slopes, slabs on grade and machine foundations.
 
-> **Status: template, no code here yet.** The working app is still the single program in
-> [saengine](https://github.com/Prince-Khan-workspace/saengine) (alpha). It is being split into separate programs, and this repository is
-> where this one will live. It moves in stage 5 of the [plan](https://github.com/Prince-Khan-workspace/saengine/blob/f75a99410f8332e6855b68352e86024010f46715/docs/app-split-plan.md).
+> **Status: first export, 0.1.0.** This repository holds the code of SAEngine Substructure: its Python modules, its screens, its tests and its program definition; the history of its files comes from [saengine](https://github.com/Prince-Khan-workspace/saengine), at commit `9ccef10e3e80`. Exported files are edited there and arrive here with the next export; this repository's own files are described in [AGENTS.md](AGENTS.md).
 
 ## Tabs
 
